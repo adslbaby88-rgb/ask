@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>問之書｜陳易生</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1208;
+  --ink-mid: #3d2e18;
+  --ink-light: #7a6650;
+  --ink-faint: #c4b49a;
+  --parchment: #faf6ef;
+  --parchment-mid: #f0e8d8;
+  --parchment-dark: #e0d4be;
+  --gold: #9e7d3a;
+  --gold-light: #c9a45a;
+  --red-seal: #8b2020;
+  --serif: 'Noto Serif TC', serif;
+  --sans: 'Noto Sans TC', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--serif);
+  background: var(--parchment);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem;
+  height: 60px;
+  background: rgba(250, 246, 239, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 0.5px solid var(--parchment-dark);
+}
+.nav-logo {
+  font-size: 1.1rem; letter-spacing: 0.2em; color: var(--ink);
+  font-weight: 500; text-decoration: none;
+}
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  font-family: var(--sans); font-size: 0.8rem; letter-spacing: 0.12em;
+  color: var(--ink-light); text-decoration: none; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--ink); }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  padding: 80px 2rem 4rem;
+}
+
+.hero-bg-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(var(--parchment-dark) 0.5px, transparent 0.5px),
+    linear-gradient(90deg, var(--parchment-dark) 0.5px, transparent 0.5px);
+  background-size: 80px 80px;
+  opacity: 0.35;
+}
+
+.hero-seal {
+  width: 90px; height: 90px;
+  border: 2.5px solid var(--red-seal);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 3rem;
+  position: relative;
+}
+.hero-seal::before {
+  content: '';
+  position: absolute; inset: 5px;
+  border: 0.5px solid var(--red-seal);
+  border-radius: 50%;
+  opacity: 0.4;
+}
+.seal-text {
+  font-size: 1.1rem; letter-spacing: 0.05em;
+  color: var(--red-seal); font-weight: 700;
+}
+
+.hero-title {
+  font-size: clamp(3.5rem, 10vw, 7rem);
+  font-weight: 300; letter-spacing: 0.3em;
+  line-height: 1; margin-bottom: 0.5rem;
+  color: var(--ink);
+  writing-mode: initial;
+}
+.hero-subtitle-en {
+  font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.35em;
+  color: var(--ink-light); margin-bottom: 3rem; font-weight: 300;
+  text-transform: uppercase;
+}
+.hero-tagline {
+  font-size: 1rem; line-height: 2.2; letter-spacing: 0.08em;
+  color: var(--ink-mid); text-align: center; max-width: 440px;
+  border-left: 2px solid var(--gold); padding-left: 1.5rem;
+  margin-bottom: 3rem;
+}
+.hero-tagline strong {
+  display: block; font-size: 1.15rem; font-weight: 500;
+  letter-spacing: 0.15em; color: var(--ink);
+}
+
+.hero-cta {
+  display: flex; gap: 1.5rem; align-items: center;
+}
+.btn-primary {
+  padding: 0.75rem 2.5rem;
+  background: var(--ink); color: var(--parchment);
+  font-family: var(--sans); font-size: 0.8rem; letter-spacing: 0.2em;
+  border: none; cursor: pointer; transition: background 0.2s;
+  text-decoration: none;
+}
+.btn-primary:hover { background: var(--ink-mid); }
+.btn-ghost {
+  padding: 0.75rem 2.5rem;
+  background: transparent; color: var(--ink);
+  font-family: var(--sans); font-size: 0.8rem; letter-spacing: 0.2em;
+  border: 0.5px solid var(--ink-faint); cursor: pointer; transition: all 0.2s;
+  text-decoration: none;
+}
+.btn-ghost:hover { border-color: var(--ink); }
+
+.scroll-hint {
+  position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  font-family: var(--sans); font-size: 0.65rem; letter-spacing: 0.2em;
+  color: var(--ink-faint);
+}
+.scroll-line {
+  width: 0.5px; height: 40px; background: var(--ink-faint);
+  animation: scrollpulse 2s ease-in-out infinite;
+}
+@keyframes scrollpulse {
+  0%,100% { opacity: 0.3; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.2); }
+}
+
+/* ── SECTION SHARED ── */
+section { padding: 6rem 0; }
+.section-inner { max-width: 1100px; margin: 0 auto; padding: 0 3rem; }
+
+.section-label {
+  font-family: var(--sans); font-size: 0.65rem; letter-spacing: 0.4em;
+  color: var(--ink-faint); text-transform: uppercase; margin-bottom: 1rem;
+}
+.section-title {
+  font-size: 1.8rem; font-weight: 300; letter-spacing: 0.25em;
+  margin-bottom: 0.75rem; color: var(--ink);
+}
+.divider {
+  width: 40px; height: 0.5px; background: var(--gold);
+  margin-bottom: 3rem;
+}
+
+/* ── ABOUT ── */
+#about { background: var(--parchment); }
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 5rem; align-items: start;
+}
+.about-text p {
+  font-size: 0.95rem; line-height: 2.2; letter-spacing: 0.04em;
+  color: var(--ink-mid); margin-bottom: 1.5rem;
+}
+.about-text em {
+  font-style: normal; color: var(--gold); font-weight: 500;
+}
+.about-quote {
+  border-top: 0.5px solid var(--parchment-dark);
+  border-bottom: 0.5px solid var(--parchment-dark);
+  padding: 2rem 0; margin-top: 2rem;
+}
+.about-quote p {
+  font-size: 1.1rem; line-height: 2.4; letter-spacing: 0.08em;
+  color: var(--ink); font-weight: 300;
+}
+.about-quote cite {
+  display: block; margin-top: 1rem;
+  font-family: var(--sans); font-size: 0.7rem; letter-spacing: 0.2em;
+  color: var(--ink-faint); font-style: normal;
+}
+
+.hexagram-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: var(--parchment-dark);
+}
+.hex-mini {
+  background: var(--parchment);
+  padding: 1rem 0.5rem;
+  display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+  cursor: pointer; transition: background 0.15s;
+}
+.hex-mini:hover { background: var(--parchment-mid); }
+.hex-symbol { font-size: 1.2rem; line-height: 1; }
+.hex-name { font-family: var(--sans); font-size: 0.6rem; letter-spacing: 0.1em; color: var(--ink-light); }
+
+/* ── PARTS ── */
+#parts { background: var(--parchment-mid); }
+.parts-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+  background: var(--parchment-dark); margin-top: 3rem;
+}
+.part-card {
+  background: var(--parchment-mid);
+  padding: 2rem 1.5rem 2.5rem;
+  cursor: pointer; transition: background 0.2s;
+  position: relative;
+}
+.part-card:hover { background: var(--parchment); }
+.part-num {
+  font-family: var(--sans); font-size: 0.65rem; letter-spacing: 0.3em;
+  color: var(--ink-faint); margin-bottom: 1rem;
+}
+.part-name {
+  font-size: 1.5rem; font-weight: 300; letter-spacing: 0.2em;
+  color: var(--ink); margin-bottom: 1rem;
+}
+.part-desc {
+  font-family: var(--sans); font-size: 0.75rem; line-height: 1.8;
+  color: var(--ink-light); letter-spacing: 0.05em;
+}
+.part-count {
+  position: absolute; bottom: 1.5rem; right: 1.5rem;
+  font-family: var(--sans); font-size: 0.65rem; letter-spacing: 0.2em;
+  color: var(--ink-faint);
+}
+
+/* ── CHAPTERS BROWSER ── */
+#chapters { background: var(--parchment); }
+.filter-bar {
+  display: flex; align-items: center; gap: 1rem;
+  margin-bottom: 2.5rem; flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 0.4rem 1.2rem;
+  font-family: var(--sans); font-size: 0.7rem; letter-spacing: 0.15em;
+  border: 0.5px solid var(--parchment-dark);
+  background: transparent; color: var(--ink-light);
+  cursor: pointer; transition: all 0.15s;
+}
+.filter-btn.active { background: var(--ink); color: var(--parchment); border-color: var(--ink); }
+.filter-btn:hover:not(.active) { border-color: var(--ink-light); color: var(--ink); }
+
+#search-box {
+  margin-left: auto;
+  padding: 0.4rem 1rem;
+  font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.05em;
+  border: 0.5px solid var(--parchment-dark);
+  background: var(--parchment); color: var(--ink);
+  width: 200px; outline: none;
+  transition: border-color 0.2s;
+}
+#search-box:focus { border-color: var(--gold); }
+#search-box::placeholder { color: var(--ink-faint); }
+
+.chapters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1px; background: var(--parchment-dark);
+}
+.chapter-card {
+  background: var(--parchment);
+  padding: 1.75rem 1.5rem;
+  cursor: pointer; transition: background 0.15s;
+  position: relative; overflow: hidden;
+}
+.chapter-card:hover { background: var(--parchment-mid); }
+.chapter-card::before {
+  content: attr(data-symbol);
+  position: absolute; right: 1rem; top: 50%; transform: translateY(-50%);
+  font-size: 3rem; opacity: 0.06; pointer-events: none;
+  line-height: 1;
+}
+.ch-num {
+  font-family: var(--sans); font-size: 0.6rem; letter-spacing: 0.3em;
+  color: var(--ink-faint); margin-bottom: 0.5rem;
+}
+.ch-hexname {
+  font-size: 0.7rem; letter-spacing: 0.2em;
+  color: var(--gold); margin-bottom: 0.25rem;
+}
+.ch-title {
+  font-size: 1rem; font-weight: 500; letter-spacing: 0.1em;
+  color: var(--ink); margin-bottom: 0.5rem; line-height: 1.5;
+}
+.ch-question {
+  font-family: var(--sans); font-size: 0.75rem; line-height: 1.7;
+  color: var(--ink-light); letter-spacing: 0.03em;
+}
+
+/* ── MODAL ── */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; z-index: 200;
+  background: rgba(26, 18, 8, 0.75);
+  backdrop-filter: blur(4px);
+  align-items: center; justify-content: center;
+  padding: 2rem;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--parchment);
+  max-width: 600px; width: 100%;
+  max-height: 85vh; overflow-y: auto;
+  padding: 3rem;
+  position: relative;
+}
+.modal-close {
+  position: absolute; top: 1.5rem; right: 1.5rem;
+  background: none; border: none; cursor: pointer;
+  font-size: 1.2rem; color: var(--ink-faint);
+  transition: color 0.15s;
+}
+.modal-close:hover { color: var(--ink); }
+.modal-hexsymbol {
+  font-size: 3rem; margin-bottom: 0.5rem; opacity: 0.5;
+}
+.modal-num {
+  font-family: var(--sans); font-size: 0.65rem; letter-spacing: 0.4em;
+  color: var(--ink-faint); margin-bottom: 0.5rem;
+}
+.modal-hexname {
+  font-size: 0.85rem; letter-spacing: 0.3em; color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+.modal-title {
+  font-size: 1.6rem; font-weight: 400; letter-spacing: 0.15em;
+  color: var(--ink); margin-bottom: 0.75rem;
+}
+.modal-question {
+  font-size: 1.05rem; line-height: 2; letter-spacing: 0.06em;
+  color: var(--ink-mid); padding: 1.25rem 0;
+  border-top: 0.5px solid var(--parchment-dark);
+  border-bottom: 0.5px solid var(--parchment-dark);
+  margin-bottom: 1.5rem;
+}
+.modal-nature {
+  font-family: var(--sans); font-size: 0.7rem; letter-spacing: 0.2em;
+  color: var(--ink-faint); margin-bottom: 1.5rem;
+}
+.modal-ai-btn {
+  width: 100%; padding: 0.9rem;
+  background: var(--ink); color: var(--parchment);
+  font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.2em;
+  border: none; cursor: pointer; transition: background 0.2s;
+  margin-bottom: 0.75rem;
+}
+.modal-ai-btn:hover { background: var(--gold); }
+.modal-ai-response {
+  font-size: 0.85rem; line-height: 2.2; letter-spacing: 0.04em;
+  color: var(--ink-mid);
+  border-left: 2px solid var(--gold-light);
+  padding-left: 1.25rem; margin-top: 1.5rem;
+  display: none;
+}
+.modal-ai-response.visible { display: block; }
+.modal-ai-loading {
+  font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.1em;
+  color: var(--ink-faint); display: none;
+  animation: blink 1.2s ease-in-out infinite;
+}
+.modal-ai-loading.visible { display: block; }
+@keyframes blink { 0%,100%{opacity:0.3} 50%{opacity:1} }
+
+/* ── AUTHOR ── */
+#author { background: var(--parchment-mid); }
+.author-layout {
+  display: grid; grid-template-columns: 200px 1fr;
+  gap: 4rem; align-items: start;
+}
+.author-seal-block {
+  display: flex; flex-direction: column; align-items: center; gap: 1rem;
+}
+.author-seal-circle {
+  width: 140px; height: 140px;
+  border: 1.5px solid var(--red-seal);
+  border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.25rem;
+}
+.author-name-big {
+  font-size: 1.3rem; letter-spacing: 0.15em; color: var(--red-seal);
+  font-weight: 500;
+}
+.author-works {
+  font-family: var(--sans); font-size: 0.65rem; letter-spacing: 0.1em;
+  color: var(--ink-faint); text-align: center; line-height: 1.8;
+}
+.author-bio p {
+  font-size: 0.9rem; line-height: 2.3; letter-spacing: 0.04em;
+  color: var(--ink-mid); margin-bottom: 1rem;
+}
+
+/* ── PREFACE ── */
+#preface { background: var(--parchment); }
+.preface-content {
+  max-width: 680px; margin: 0 auto;
+}
+.preface-content p {
+  font-size: 0.95rem; line-height: 2.5; letter-spacing: 0.05em;
+  color: var(--ink-mid); margin-bottom: 1.5rem;
+}
+.preface-content .highlight {
+  font-size: 1.1rem; font-weight: 500; letter-spacing: 0.12em;
+  color: var(--ink); line-height: 2.4;
+  border-left: 2px solid var(--gold);
+  padding-left: 1.5rem; margin: 2.5rem 0;
+}
+
+/* ── RANDOM QUESTION ── */
+#oracle { background: var(--ink); }
+#oracle .section-label { color: rgba(255,255,255,0.3); }
+#oracle .section-title { color: var(--parchment); }
+#oracle .divider { background: var(--gold); }
+.oracle-box {
+  text-align: center; padding: 3rem 0;
+}
+.oracle-symbol-big {
+  font-size: 5rem; color: var(--gold-light); margin-bottom: 1.5rem;
+  opacity: 0.7;
+}
+.oracle-question-text {
+  font-size: 1.4rem; font-weight: 300; letter-spacing: 0.12em;
+  color: var(--parchment); line-height: 2; margin-bottom: 0.5rem;
+  min-height: 3rem;
+}
+.oracle-hexname {
+  font-family: var(--sans); font-size: 0.7rem; letter-spacing: 0.3em;
+  color: rgba(255,255,255,0.35); margin-bottom: 2.5rem;
+}
+.oracle-btn {
+  padding: 0.85rem 3rem;
+  background: transparent; color: var(--parchment);
+  font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.3em;
+  border: 0.5px solid rgba(255,255,255,0.3);
+  cursor: pointer; transition: all 0.2s;
+}
+.oracle-btn:hover { background: rgba(255,255,255,0.08); border-color: var(--gold-light); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink); color: rgba(255,255,255,0.35);
+  padding: 3rem 0;
+  border-top: 0.5px solid rgba(255,255,255,0.1);
+}
+footer .section-inner {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-logo {
+  font-size: 1.2rem; letter-spacing: 0.3em; color: rgba(255,255,255,0.6);
+}
+.footer-info {
+  font-family: var(--sans); font-size: 0.65rem; letter-spacing: 0.15em;
+  line-height: 2; text-align: right;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  nav { padding: 0 1.5rem; }
+  .nav-links { gap: 1.5rem; }
+  .section-inner { padding: 0 1.5rem; }
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .parts-grid { grid-template-columns: repeat(2, 1fr); }
+  .author-layout { grid-template-columns: 1fr; }
+  .author-seal-block { flex-direction: row; align-items: center; }
+  footer .section-inner { flex-direction: column; gap: 1.5rem; text-align: center; }
+  .footer-info { text-align: center; }
+  .hero-title { letter-spacing: 0.15em; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">問之書</a>
+  <ul class="nav-links">
+    <li><a href="#about">關於本書</a></li>
+    <li><a href="#chapters">六十四問</a></li>
+    <li><a href="#oracle">問卦</a></li>
+    <li><a href="#author">作者</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-seal">
+    <span class="seal-text">問</span>
+  </div>
+  <h1 class="hero-title">問之書</h1>
+  <p class="hero-subtitle-en">A Novel of Sixty-Four Divinations</p>
+  <div class="hero-tagline">
+    <strong>每一次問卦，都是一次存在性的逼問。</strong>
+    不是問「我會得到什麼」，<br>
+    而是問「此刻，我是什麼」。
+  </div>
+  <div class="hero-cta">
+    <a href="#chapters" class="btn-primary">探索六十四問</a>
+    <a href="#about" class="btn-ghost">了解本書</a>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>向下展開</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="section-label">ABOUT THE BOOK</p>
+        <h2 class="section-title">六十四卦，六十四面鏡子</h2>
+        <div class="divider"></div>
+        <p>《問之書》是一部以<em>《易經》六十四卦</em>為骨架的問答流動式小說。全書由一位無名占卜師作為敘事者，從第一章到第六十四章，問題逐漸轉向更深的地方。</p>
+        <p>從問世界，到問自己；從問關係，到問提問本身。六十四卦，於是成為六十四次<em>存在性的追問</em>。</p>
+        <p>這不是一本提供答案的書，也不是一本教人占卜的書。更準確地說，它是一本關於「問」的書。每一卦都是一面鏡子，讀者看見的未必是卦象，而是自己。</p>
+        <div class="about-quote">
+          <p>真正重要的，不是答案，而是提問。<br>
+          完成之後，仍有未完成；<br>
+          回答之後，仍有新的問題。</p>
+          <cite>── 陳易生，《問之書》作者序</cite>
+        </div>
+      </div>
+      <div>
+        <p class="section-label" style="margin-bottom:1rem;">六十四卦覽</p>
+        <div class="hexagram-grid" id="hex-mini-grid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTS -->
+<section id="parts">
+  <div class="section-inner">
+    <p class="section-label">FOUR PARTS</p>
+    <h2 class="section-title">四部問法</h2>
+    <div class="divider"></div>
+    <div class="parts-grid">
+      <div class="part-card" onclick="filterPart(1)">
+        <p class="part-num">第一部</p>
+        <h3 class="part-name">問外</h3>
+        <p class="part-desc">問世界的起源與法則。天命、柔弱、混沌、等待——人在宇宙中的位置。</p>
+        <span class="part-count">第 01–16 卦</span>
+      </div>
+      <div class="part-card" onclick="filterPart(2)">
+        <p class="part-num">第二部</p>
+        <h3 class="part-name">問內</h3>
+        <p class="part-desc">問個人的成長與修煉。跟隨、修復、觀看、蓄勢——內在世界的探索。</p>
+        <span class="part-count">第 17–30 卦</span>
+      </div>
+      <div class="part-card" onclick="filterPart(3)">
+        <p class="part-num">第三部</p>
+        <h3 class="part-name">問關係</h3>
+        <p class="part-desc">問人與人之間的連結。感應、家庭、差異、困境——在關係中認識自己。</p>
+        <span class="part-count">第 31–46 卦</span>
+      </div>
+      <div class="part-card" onclick="filterPart(4)">
+        <p class="part-num">第四部</p>
+        <h3 class="part-name">問問本身</h3>
+        <p class="part-desc">問題回問提問者。革新、震撼、信任、未來——提問即是存在方式。</p>
+        <span class="part-count">第 47–64 卦</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTERS BROWSER -->
+<section id="chapters">
+  <div class="section-inner">
+    <p class="section-label">64 CHAPTERS</p>
+    <h2 class="section-title">六十四問</h2>
+    <div class="divider"></div>
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterPart(0)">全部</button>
+      <button class="filter-btn" onclick="filterPart(1)">問外</button>
+      <button class="filter-btn" onclick="filterPart(2)">問內</button>
+      <button class="filter-btn" onclick="filterPart(3)">問關係</button>
+      <button class="filter-btn" onclick="filterPart(4)">問問本身</button>
+      <input type="text" id="search-box" placeholder="搜尋問題或卦名…" oninput="searchChapters(this.value)">
+    </div>
+    <div class="chapters-grid" id="chapters-grid"></div>
+  </div>
+</section>
+
+<!-- PREFACE EXCERPT -->
+<section id="preface">
+  <div class="section-inner">
+    <p class="section-label">PREFACE</p>
+    <h2 class="section-title">問，是一種存在方式</h2>
+    <div class="divider"></div>
+    <div class="preface-content">
+      <p>如果有一天，你獲得了所有答案，你還會繼續提問嗎？</p>
+      <p>起初，我以為提問源於無知；後來才明白，人之所以提問，往往不是因為知道得太少，而是因為知道得太多。我們知道生命終將結束，知道相遇終將分離，知道成功未必帶來自由，獲得未必帶來滿足。</p>
+      <div class="highlight">問，不是通往答案的道路。<br>問，本身就是道路。</div>
+      <p>《易經》六十四卦，在本書中不是答案，而是一面鏡子。每一卦對應一種人生處境，也對應一種存在狀態。讀者看見的未必是卦象，而是自己。</p>
+      <p>《易經》最後兩卦的排列，始終令我深受觸動。第六十三卦是既濟，象徵完成；然而最後一卦卻是未濟，象徵尚未完成。這似乎揭示了生命最深刻的真相：完成之後，仍有未完成；抵達之後，仍有新的遠方。</p>
+      <div class="highlight">生命本身，就是一場永遠未濟的航行。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ORACLE -->
+<section id="oracle">
+  <div class="section-inner">
+    <p class="section-label">RANDOM DIVINATION</p>
+    <h2 class="section-title">今日一問</h2>
+    <div class="divider"></div>
+    <div class="oracle-box">
+      <div class="oracle-symbol-big" id="oracle-symbol">☰☰</div>
+      <p class="oracle-question-text" id="oracle-question">天命可以問嗎？</p>
+      <p class="oracle-hexname" id="oracle-hexname">第一卦｜乾｜天</p>
+      <button class="oracle-btn" onclick="drawOracle()">重新起卦　易</button>
+    </div>
+  </div>
+</section>
+
+<!-- AUTHOR -->
+<section id="author">
+  <div class="section-inner">
+    <p class="section-label">ABOUT THE AUTHOR</p>
+    <h2 class="section-title">作者</h2>
+    <div class="divider"></div>
+    <div class="author-layout">
+      <div class="author-seal-block">
+        <div class="author-seal-circle">
+          <span class="author-name-big">陳易生</span>
+          <span style="font-family:var(--sans);font-size:0.6rem;letter-spacing:0.1em;color:var(--red-seal);opacity:0.6;">易生</span>
+        </div>
+        <p class="author-works">著作十餘部<br>易經研究者<br>時間定位學創立者</p>
+      </div>
+      <div class="author-bio">
+        <p>1955 年生於金門，輔仁大學大傳系畢業。</p>
+        <p>提出《時間相位易斷》動態決策模型，以天時 × 人事的雙軌系統解析事件結構；並設計《易經麻將》作為卦象教具，將古代象數轉化為現代可操作方法。</p>
+        <p>致力讓《易經》走出神秘、回到現實，成為人人皆可使用的「時間定位學」。</p>
+        <p>著有《時間相位易斷》、《變局》、《人間六十四卦》、《生存教戰手冊》、《時位》、《洛書之眼》、《萬劫青鸞》、《歸元》、《易鑑領道》、《山水之間》及本書《問之書》等。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="section-inner">
+    <span class="footer-logo">問之書</span>
+    <div class="footer-info">
+      <p>陳易生 著</p>
+      <p>六十四卦問答流動式小說</p>
+      <p>A Novel of Sixty-Four Divinations</p>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal" id="modal-inner">
+    <button class="modal-close" onclick="document.getElementById('modal').classList.remove('open')">✕</button>
+    <div class="modal-hexsymbol" id="m-symbol"></div>
+    <p class="modal-num" id="m-num"></p>
+    <p class="modal-hexname" id="m-hexname"></p>
+    <h2 class="modal-title" id="m-title"></h2>
+    <div class="modal-question" id="m-question"></div>
+    <p class="modal-nature" id="m-nature"></p>
+    <button class="modal-ai-btn" onclick="askAI()">問 AI 解卦　↗</button>
+    <div class="modal-ai-loading" id="ai-loading">易象流轉中…</div>
+    <div class="modal-ai-response" id="ai-response"></div>
+  </div>
+</div>
+
+<script>
+const CHAPTERS = [
+  {num:1,name:"創始之問",q:"天命可以問嗎？",hex:"乾",sym:"☰☰",nat:"天",part:1},
+  {num:2,name:"承載之問",q:"柔弱真的比較強大嗎？",hex:"坤",sym:"☷☷",nat:"地",part:1},
+  {num:3,name:"萌生之問",q:"混亂是否是一切開始？",hex:"屯",sym:"☵☳",nat:"水雷",part:1},
+  {num:4,name:"啟蒙之問",q:"無知究竟是不是缺陷？",hex:"蒙",sym:"☶☵",nat:"山水",part:1},
+  {num:5,name:"等待之問",q:"為何時機總比努力重要？",hex:"需",sym:"☵☰",nat:"水天",part:1},
+  {num:6,name:"爭辯之問",q:"真理會越辯越明嗎？",hex:"訟",sym:"☰☵",nat:"天水",part:1},
+  {num:7,name:"組織之問",q:"群體為何需要領導？",hex:"師",sym:"☷☵",nat:"地水",part:1},
+  {num:8,name:"連結之問",q:"人為何渴望歸屬？",hex:"比",sym:"☵☷",nat:"水地",part:1},
+  {num:9,name:"積累之問",q:"偉大是否來自微小？",hex:"小畜",sym:"☴☰",nat:"風天",part:1},
+  {num:10,name:"分寸之問",q:"自由是否需要界線？",hex:"履",sym:"☰☱",nat:"天澤",part:1},
+  {num:11,name:"平衡之問",q:"和諧可以長久維持嗎？",hex:"泰",sym:"☷☰",nat:"地天",part:1},
+  {num:12,name:"阻塞之問",q:"世界為何經常停滯？",hex:"否",sym:"☰☷",nat:"天地",part:1},
+  {num:13,name:"共識之問",q:"不同的人如何同行？",hex:"同人",sym:"☰☲",nat:"天火",part:1},
+  {num:14,name:"豐盛之問",q:"擁有越多就越幸福嗎？",hex:"大有",sym:"☲☰",nat:"火天",part:1},
+  {num:15,name:"謙抑之問",q:"低調為何是一種力量？",hex:"謙",sym:"☷☶",nat:"地山",part:1},
+  {num:16,name:"喜悅之問",q:"快樂能被設計嗎？",hex:"豫",sym:"☳☷",nat:"雷地",part:1},
+  {num:17,name:"跟隨之問",q:"追隨是軟弱還是智慧？",hex:"隨",sym:"☱☳",nat:"澤雷",part:2},
+  {num:18,name:"修復之問",q:"錯誤值得被原諒嗎？",hex:"蠱",sym:"☶☴",nat:"山風",part:2},
+  {num:19,name:"接近之問",q:"靠近是否意味改變？",hex:"臨",sym:"☷☱",nat:"地澤",part:2},
+  {num:20,name:"觀看之問",q:"看見真相比改變更難嗎？",hex:"觀",sym:"☴☷",nat:"風地",part:2},
+  {num:21,name:"規範之問",q:"秩序從何而來？",hex:"噬嗑",sym:"☲☳",nat:"火雷",part:2},
+  {num:22,name:"表達之問",q:"美能改變世界嗎？",hex:"賁",sym:"☶☲",nat:"山火",part:2},
+  {num:23,name:"崩解之問",q:"失去是否也是成長？",hex:"剝",sym:"☶☷",nat:"山地",part:2},
+  {num:24,name:"回歸之問",q:"重來真的可能嗎？",hex:"復",sym:"☷☳",nat:"地雷",part:2},
+  {num:25,name:"真實之問",q:"如果沒有期待，我們還剩下什麼？",hex:"無妄",sym:"☰☳",nat:"天雷",part:2},
+  {num:26,name:"蓄勢之問",q:"力量為何需要等待？",hex:"大畜",sym:"☶☰",nat:"山天",part:2},
+  {num:27,name:"養成之問",q:"人究竟被什麼餵養？",hex:"頤",sym:"☶☳",nat:"山雷",part:2},
+  {num:28,name:"超越之問",q:"突破極限值得嗎？",hex:"大過",sym:"☱☴",nat:"澤風",part:2},
+  {num:29,name:"風險之問",q:"恐懼能被克服嗎？",hex:"坎",sym:"☵☵",nat:"水水",part:2},
+  {num:30,name:"光明之問",q:"知識真的能照亮黑暗嗎？",hex:"離",sym:"☲☲",nat:"火火",part:2},
+  {num:31,name:"感應之問",q:"心與心如何互相影響？",hex:"咸",sym:"☱☶",nat:"澤山",part:3},
+  {num:32,name:"持續之問",q:"永恆存在嗎？",hex:"恆",sym:"☳☴",nat:"雷風",part:3},
+  {num:33,name:"退場之問",q:"離開何時成為智慧？",hex:"遯",sym:"☰☶",nat:"天山",part:3},
+  {num:34,name:"力量之問",q:"強大是否必然正確？",hex:"大壯",sym:"☳☰",nat:"雷天",part:3},
+  {num:35,name:"前進之問",q:"進步究竟意味什麼？",hex:"晉",sym:"☲☷",nat:"火地",part:3},
+  {num:36,name:"黑暗之問",q:"光明為何總會受傷？",hex:"明夷",sym:"☷☲",nat:"地火",part:3},
+  {num:37,name:"家庭之問",q:"家是歸宿還是責任？",hex:"家人",sym:"☴☲",nat:"風火",part:3},
+  {num:38,name:"差異之問",q:"不同一定導致衝突嗎？",hex:"睽",sym:"☲☱",nat:"火澤",part:3},
+  {num:39,name:"困境之問",q:"逆境究竟教會了什麼？",hex:"蹇",sym:"☵☶",nat:"水山",part:3},
+  {num:40,name:"解放之問",q:"自由需要代價嗎？",hex:"解",sym:"☳☵",nat:"雷水",part:3},
+  {num:41,name:"捨棄之問",q:"減少為何有時比增加更重要？",hex:"損",sym:"☶☱",nat:"山澤",part:3},
+  {num:42,name:"增長之問",q:"共享是否比競爭更有效？",hex:"益",sym:"☳☴",nat:"風雷",part:3},
+  {num:43,name:"決斷之問",q:"何時必須說不？",hex:"夬",sym:"☱☰",nat:"澤天",part:3},
+  {num:44,name:"相遇之問",q:"命運真的存在嗎？",hex:"姤",sym:"☰☴",nat:"天風",part:3},
+  {num:45,name:"聚集之問",q:"群體如何形成力量？",hex:"萃",sym:"☱☷",nat:"澤地",part:3},
+  {num:46,name:"上升之問",q:"向上是否永遠值得追求？",hex:"升",sym:"☷☴",nat:"地風",part:3},
+  {num:47,name:"困守之問",q:"堅持何時變成執著？",hex:"困",sym:"☱☵",nat:"澤水",part:4},
+  {num:48,name:"資源之問",q:"真正珍貴的是什麼？",hex:"井",sym:"☵☴",nat:"水風",part:4},
+  {num:49,name:"革新之問",q:"改變需要犧牲什麼？",hex:"革",sym:"☱☲",nat:"澤火",part:4},
+  {num:50,name:"創制之問",q:"創造如何改變文明？",hex:"鼎",sym:"☲☴",nat:"火風",part:4},
+  {num:51,name:"震撼之問",q:"意外為何改寫歷史？",hex:"震",sym:"☳☳",nat:"雷雷",part:4},
+  {num:52,name:"停止之問",q:"停止是否也是前進？",hex:"艮",sym:"☶☶",nat:"山山",part:4},
+  {num:53,name:"漸進之問",q:"改變一定要慢慢來嗎？",hex:"漸",sym:"☴☶",nat:"風山",part:4},
+  {num:54,name:"關係之問",q:"當一段關係不對等，誰更需要被保護？",hex:"歸妹",sym:"☳☱",nat:"雷澤",part:4},
+  {num:55,name:"巔峰之問",q:"盛極之後還剩下什麼？",hex:"豐",sym:"☳☲",nat:"雷火",part:4},
+  {num:56,name:"流動之問",q:"沒有故鄉的人如何安身？",hex:"旅",sym:"☲☶",nat:"火山",part:4},
+  {num:57,name:"滲透之問",q:"真正的影響力來自哪裡？",hex:"巽",sym:"☴☴",nat:"風風",part:4},
+  {num:58,name:"交流之問",q:"語言能消除隔閡嗎？",hex:"兌",sym:"☱☱",nat:"澤澤",part:4},
+  {num:59,name:"分散之問",q:"分離是否也是重生？",hex:"渙",sym:"☴☵",nat:"風水",part:4},
+  {num:60,name:"限度之問",q:"沒有界線的自由會變成什麼？",hex:"節",sym:"☵☱",nat:"水澤",part:4},
+  {num:61,name:"信任之問",q:"我們為何願意相信？",hex:"中孚",sym:"☴☱",nat:"風澤",part:4},
+  {num:62,name:"修正之問",q:"小錯誤為何可能造成大後果？",hex:"小過",sym:"☳☶",nat:"雷山",part:4},
+  {num:63,name:"完成之問",q:"結束真的是結束嗎？",hex:"既濟",sym:"☵☲",nat:"水火",part:4},
+  {num:64,name:"未來之問",q:"如果答案永遠不會出現，我們還願意繼續提問嗎？",hex:"未濟",sym:"☲☵",nat:"火水",part:4},
+];
+
+let currentChapter = null;
+let currentFilter = 0;
+
+function renderHexMini() {
+  const grid = document.getElementById('hex-mini-grid');
+  grid.innerHTML = CHAPTERS.map(c => `
+    <div class="hex-mini" onclick="openChapter(${c.num-1})" title="${c.name}">
+      <span class="hex-symbol">${c.sym}</span>
+      <span class="hex-name">${c.hex}</span>
+    </div>
+  `).join('');
+}
+
+function renderChapters(list) {
+  const grid = document.getElementById('chapters-grid');
+  if (!list.length) {
+    grid.innerHTML = '<div style="padding:3rem;color:var(--ink-faint);font-family:var(--sans);font-size:0.8rem;letter-spacing:0.1em;">無符合的卦</div>';
+    return;
+  }
+  grid.innerHTML = list.map(c => `
+    <div class="chapter-card" data-symbol="${c.sym}" onclick="openChapter(${c.num-1})">
+      <p class="ch-num">第 ${String(c.num).padStart(2,'0')} 卦</p>
+      <p class="ch-hexname">${c.hex}　${c.nat}</p>
+      <h3 class="ch-title">${c.name}</h3>
+      <p class="ch-question">${c.q}</p>
+    </div>
+  `).join('');
+}
+
+function filterPart(part) {
+  currentFilter = part;
+  document.querySelectorAll('.filter-btn').forEach((b,i) => {
+    b.classList.toggle('active', i === part);
+  });
+  document.getElementById('search-box').value = '';
+  const list = part === 0 ? CHAPTERS : CHAPTERS.filter(c => c.part === part);
+  renderChapters(list);
+  if (part > 0) {
+    document.getElementById('chapters').scrollIntoView({behavior:'smooth'});
+  }
+}
+
+function searchChapters(val) {
+  const q = val.trim();
+  let base = currentFilter === 0 ? CHAPTERS : CHAPTERS.filter(c => c.part === currentFilter);
+  if (!q) { renderChapters(base); return; }
+  renderChapters(base.filter(c =>
+    c.name.includes(q) || c.q.includes(q) || c.hex.includes(q) || c.nat.includes(q)
+  ));
+}
+
+function openChapter(idx) {
+  const c = CHAPTERS[idx];
+  currentChapter = c;
+  document.getElementById('m-symbol').textContent = c.sym;
+  document.getElementById('m-num').textContent = `第 ${String(c.num).padStart(2,'0')} 卦`;
+  document.getElementById('m-hexname').textContent = `${c.hex}　${c.nat}`;
+  document.getElementById('m-title').textContent = c.name;
+  document.getElementById('m-question').textContent = c.q;
+  document.getElementById('m-nature').textContent = `卦象：${c.sym}　│　天地：${c.nat}`;
+  document.getElementById('ai-response').textContent = '';
+  document.getElementById('ai-response').classList.remove('visible');
+  document.getElementById('ai-loading').classList.remove('visible');
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modal')) {
+    document.getElementById('modal').classList.remove('open');
+  }
+}
+
+async function askAI() {
+  if (!currentChapter) return;
+  const c = currentChapter;
+  const loading = document.getElementById('ai-loading');
+  const resp = document.getElementById('ai-response');
+  loading.classList.add('visible');
+  resp.classList.remove('visible');
+  resp.textContent = '';
+
+  const prompt = `你是《問之書》中的占卜師，以陳易生的哲學風格，用繁體中文，針對《易經》第${c.num}卦「${c.hex}卦」（${c.nat}），
+回應這個問題：「${c.q}」
+請以簡短的散文詩形式作答（150字以內），融合卦象意象，不要分點，語氣深沉而富有洞察力。`;
+
+  try {
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        messages: [{role: "user", content: prompt}]
+      })
+    });
+    const data = await response.json();
+    const text = data.content?.map(i => i.text || '').join('') || '（暫無回應）';
+    loading.classList.remove('visible');
+    resp.textContent = text;
+    resp.classList.add('visible');
+  } catch(e) {
+    loading.classList.remove('visible');
+    resp.textContent = '易象流轉受阻，請稍後再試。';
+    resp.classList.add('visible');
+  }
+}
+
+function drawOracle() {
+  const idx = Math.floor(Math.random() * 64);
+  const c = CHAPTERS[idx];
+  document.getElementById('oracle-symbol').textContent = c.sym;
+  document.getElementById('oracle-question').textContent = c.q;
+  document.getElementById('oracle-hexname').textContent = `第${c.num}卦｜${c.hex}｜${c.nat}`;
+}
+
+renderHexMini();
+renderChapters(CHAPTERS);
+drawOracle();
+</script>
+</body>
+</html>
